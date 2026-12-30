@@ -46,7 +46,7 @@ export function summarizeDoc(d) {
   };
 }
 
-/** Human-readable summary of an emitirV2 payload. */
+/** Human-readable summary of an emitirFaturaV2 payload. */
 export function summarizePayload(p) {
   return {
     type: p.tipoDocumentoLabel,
@@ -71,6 +71,9 @@ export const payloadHash = (p) => {
   const { isToValidate, ...rest } = p;
   return crypto.createHash('sha256').update(JSON.stringify(rest)).digest('hex');
 };
+
+/** The form's validate/issue call. The portal renamed /api/emitirV2 to /api/emitirFaturaV2 in 2026-12; accept both. */
+export const isEmitCall = (url) => /\/api\/emitir(Fatura)?V2$/.test(url);
 
 export class Portal {
   constructor({ credentials, headless = true, stateDir } = {}) {
@@ -225,11 +228,12 @@ export class Portal {
     return { file, bytes: fs.statSync(file).size };
   }
 
-  /** Press the form's Emitir button and capture the validation-only emitirV2 call. Nothing is issued. */
+  /** Press the form's Emitir button and capture the validation-only emitirFaturaV2 call. Nothing is issued. */
   async captureValidation() {
     const page = this.page;
-    const reqP = page.waitForRequest((r) => r.url().endsWith('/api/emitirV2') && r.method() === 'POST', { timeout: 20000 });
-    const resP = page.waitForResponse((r) => r.url().endsWith('/api/emitirV2') && r.request().method() === 'POST', { timeout: 20000 });
+    const isEmit = isEmitCall;
+    const reqP = page.waitForRequest((r) => isEmit(r.url()) && r.method() === 'POST', { timeout: 20000 });
+    const resP = page.waitForResponse((r) => isEmit(r.url()) && r.request().method() === 'POST', { timeout: 20000 });
     await page.locator('#main-content').getByRole('button', { name: 'Emitir', exact: true }).first().click();
     const [req, res] = await Promise.all([reqP, resP]);
     const payload = JSON.parse(req.postData());

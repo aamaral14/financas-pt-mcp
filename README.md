@@ -146,7 +146,7 @@ Contributions are welcome. PR titles use a type (`feat:`, `fix:`, `refactor:`...
 
 ## How it works
 
-A headless Chromium logs in to `acesso.gov.pt`. Reads use the portal's JSON endpoints (`/recibos/api/obtemDocumentosV2`, `obtemClientesCatalogo`, `obtemProdutosCatalogo`) and pages (`/recibos/portal/consultar/detalheV2/...`, `/recibos/portal/imprimirV2/...`) with the browser session. To issue, the server fills the portal's own form (a copy via `emitirfaturaV2?idDocumento=...&dataCopia=...`, or a blank form), captures the validation call to `/recibos/api/emitirV2`, and confirms in the portal's own dialog.
+A headless Chromium logs in to `acesso.gov.pt`. Reads use the portal's JSON endpoints (`/recibos/api/obtemDocumentosV2`, `obtemClientesCatalogo`, `obtemProdutosCatalogo`) and pages (`/recibos/portal/consultar/detalheV2/...`, `/recibos/portal/imprimirV2/...`) with the browser session. To issue, the server fills the portal's own form (a copy via `emitirfaturaV2?idDocumento=...&dataCopia=...`, or a blank form), captures the validation call to `/recibos/api/emitirFaturaV2`, and confirms in the portal's own dialog.
 
 ## License
 

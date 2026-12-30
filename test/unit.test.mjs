@@ -44,3 +44,12 @@ test('normalizeNewSpec rejects bad input with all reasons', () => {
     (e) => /9-digit/.test(e.message) && /quantity/.test(e.message) && /unitPrice/.test(e.message) && /exemptionCode is required/.test(e.message) && /irsRate is required/.test(e.message));
   assert.throws(() => normalizeNewSpec({ clientNif: '123456789', lines: [{ description: 'x', quantity: 1, unitPrice: 1, vatRate: 23, exemptionCode: '133' }] }), /only applies when vatRate is 0/);
 });
+
+test('isEmitCall matches the validate/issue call under its old and new name', async () => {
+  const { isEmitCall } = await import('../src/portal.mjs');
+  const base = 'https://irs.portaldasfinancas.gov.pt/recibos/api/';
+  assert.equal(isEmitCall(`${base}emitirFaturaV2`), true);
+  assert.equal(isEmitCall(`${base}emitirV2`), true);
+  assert.equal(isEmitCall(`${base}obtemDocumentosV2?offset=0`), false);
+  assert.equal(isEmitCall('https://irs.portaldasfinancas.gov.pt/recibos/portal/emitir/emitirfaturaV2?idDocumento=1'), false);
+});

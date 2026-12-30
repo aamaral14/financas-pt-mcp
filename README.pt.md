@@ -146,7 +146,7 @@ Contribuições são bem-vindas. Os títulos dos PRs têm um tipo (`feat:`, `fix
 
 ## Como funciona
 
-Um Chromium sem janela faz login em `acesso.gov.pt`. As leituras usam os endpoints JSON do portal (`/recibos/api/obtemDocumentosV2`, `obtemClientesCatalogo`, `obtemProdutosCatalogo`) e as páginas (`/recibos/portal/consultar/detalheV2/...`, `/recibos/portal/imprimirV2/...`) com a sessão do browser. Para emitir, o servidor preenche o próprio formulário do portal (uma cópia via `emitirfaturaV2?idDocumento=...&dataCopia=...`, ou um formulário em branco), captura a chamada de validação a `/recibos/api/emitirV2` e confirma no diálogo do próprio portal.
+Um Chromium sem janela faz login em `acesso.gov.pt`. As leituras usam os endpoints JSON do portal (`/recibos/api/obtemDocumentosV2`, `obtemClientesCatalogo`, `obtemProdutosCatalogo`) e as páginas (`/recibos/portal/consultar/detalheV2/...`, `/recibos/portal/imprimirV2/...`) com a sessão do browser. Para emitir, o servidor preenche o próprio formulário do portal (uma cópia via `emitirfaturaV2?idDocumento=...&dataCopia=...`, ou um formulário em branco), captura a chamada de validação a `/recibos/api/emitirFaturaV2` e confirma no diálogo do próprio portal.
 
 ## Licença
 
